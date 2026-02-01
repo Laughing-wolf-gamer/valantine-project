@@ -1,0 +1,87 @@
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  width: 320px;
+  text-align: center;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.progress-container {
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-bar {
+  height: 25px;
+  width: 0%;
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+  color: white;
+  line-height: 25px;
+  transition: width 0.4s ease;
+}
+
+.buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#yesBtn {
+  background: #ff4b2b;
+  color: white;
+}
+
+#noBtn {
+  background: #999;
+  color: white;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  animation: pop 0.5s;
+}
+
+.close {
+  position: absolute;
+  top: 20px; right: 30px;
+  font-size: 32px;
+  cursor: pointer;
+}
