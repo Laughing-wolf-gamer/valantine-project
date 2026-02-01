@@ -11,48 +11,54 @@ const noBtn = document.getElementById("noBtn");
 const card = document.getElementById("card");
 
 const noMessages = [
-  "Hmm… almost there 😉",
-  "Are you sure? I’m persistent! 😏",
-  "Love won’t give up 💌",
-  "So close… but love won’t give up 💌"
+	"Hmm… almost there 😉",
+	"Are you sure? I’m persistent! 😏",
+	"Love won’t give up 💌",
+	"So close… but love won’t give up 💌"
 ];
 
 // 🔒 YES does NOTHING until final stage
 yesBtn.addEventListener("click", () => {
-  if (progress < FINAL_STAGE) return;
+	// Instantly complete progress
+	progress = 100;
+	updateBar();
 
-  confettiEffect();
+	message.innerHTML = "YAY!!! I knew it 😍💖";
+
+	// Skip dominance logic and go straight to win
+	confettiEffect();
 });
+
 
 // 💔 NO makes YES stronger
 noBtn.addEventListener("click", () => {
-  if (progress >= FINAL_STAGE) return;
+	if (progress >= FINAL_STAGE) return;
 
-  noClicks++;
+	noClicks++;
 
-  // Progress logic
-  progress += 15;
-  if (progress >= FINAL_STAGE) {
-    progress = FINAL_STAGE;
-    message.innerHTML = "You have no escape now 😈❤️";
-    enterFinalStage();
-  } else {
-    message.innerHTML = noMessages[noClicks % noMessages.length];
-  }
+	// Progress logic
+	progress += 15;
+	if (progress >= FINAL_STAGE) {
+		progress = FINAL_STAGE;
+		message.innerHTML = "You have no escape now 😈❤️";
+		enterFinalStage();
+	} else {
+		message.innerHTML = noMessages[noClicks % noMessages.length];
+	}
 
-  // Grow YES button
-  yesScale += 0.4;
-  yesBtn.style.transform = `scale(${yesScale})`;
-  yesBtn.style.zIndex = 50 + noClicks;
+	// Grow YES button
+	yesScale += 0.4;
+	yesBtn.style.transform = `scale(${yesScale})`;
+	yesBtn.style.zIndex = 50 + noClicks;
 
-  // Push everything else behind YES
-  [...card.children].forEach(el => {
-    if (!el.contains(yesBtn)) {
-      el.style.zIndex = -1;
-    }
-  });
+	// Push everything else behind YES
+	[...card.children].forEach(el => {
+		if (!el.contains(yesBtn)) {
+		el.style.zIndex = -1;
+		}
+	});
 
-  updateBar();
+	updateBar();
 });
 
 function updateBar() {
