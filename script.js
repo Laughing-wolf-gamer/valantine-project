@@ -1,14 +1,14 @@
 let progress = 0;
+let noClicks = 0;
+let yesScale = 1;
+
+const FINAL_STAGE = 100;
 
 const progressBar = document.getElementById("progress");
 const message = document.getElementById("message");
-
-const yesMessages = [
-  "Aww, you’re making my day! 🥰",
-  "My heart is filling fast ❤️",
-  "You’re the sweetest! 🍬",
-  "YAY!!! I knew it 😍💖"
-];
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const card = document.getElementById("card");
 
 const noMessages = [
   "Hmm… almost there 😉",
@@ -17,33 +17,41 @@ const noMessages = [
   "So close… but love won’t give up 💌"
 ];
 
-let yesIndex = 0;
-let noIndex = 0;
+// 🔒 YES does NOTHING until final stage
+yesBtn.addEventListener("click", () => {
+  if (progress < FINAL_STAGE) return;
 
-document.getElementById("yesBtn").addEventListener("click", () => {
-  progress += 25;
-  if (progress >= 100) {
-    progress = 100;
-    message.innerHTML = yesMessages[3];
-    confettiEffect();
-  } else {
-    message.innerHTML = yesMessages[yesIndex % 3];
-    yesIndex++;
-  }
-  updateBar();
+  confettiEffect();
 });
 
-document.getElementById("noBtn").addEventListener("click", () => {
-  if (progress < 99) {
-    progress += 10;
-  }
-  if (progress >= 99) {
-    progress = 99;
-    message.innerHTML = noMessages[3];
+// 💔 NO makes YES stronger
+noBtn.addEventListener("click", () => {
+  if (progress >= FINAL_STAGE) return;
+
+  noClicks++;
+
+  // Progress logic
+  progress += 15;
+  if (progress >= FINAL_STAGE) {
+    progress = FINAL_STAGE;
+    message.innerHTML = "You have no escape now 😈❤️";
+    enterFinalStage();
   } else {
-    message.innerHTML = noMessages[noIndex % 3];
-    noIndex++;
+    message.innerHTML = noMessages[noClicks % noMessages.length];
   }
+
+  // Grow YES button
+  yesScale += 0.4;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  yesBtn.style.zIndex = 50 + noClicks;
+
+  // Push everything else behind YES
+  [...card.children].forEach(el => {
+    if (!el.contains(yesBtn)) {
+      el.style.zIndex = -1;
+    }
+  });
+
   updateBar();
 });
 
@@ -52,6 +60,21 @@ function updateBar() {
   progressBar.textContent = progress + "%";
 }
 
+// 🔥 Final domination stage
+function enterFinalStage() {
+  noBtn.style.pointerEvents = "none";
+  noBtn.style.opacity = "0";
+
+  yesBtn.style.position = "fixed";
+  yesBtn.style.top = "50%";
+  yesBtn.style.left = "50%";
+  yesBtn.style.transform = "translate(-50%, -50%) scale(20)";
+  yesBtn.style.zIndex = "9999";
+
+  card.style.pointerEvents = "none";
+}
+
+// 🎉 Final popup
 function confettiEffect() {
   document.body.style.background =
     "linear-gradient(135deg, #fbc2eb, #a6c1ee)";
@@ -63,12 +86,12 @@ function showModal() {
   modal.style.display = "flex";
 }
 
-document.getElementById("closeModal").onclick = function() {
+// Close modal
+document.getElementById("closeModal").onclick = function () {
   document.getElementById("videoModal").style.display = "none";
 };
 
-// Optional: Close modal when clicking outside content
-window.onclick = function(event) {
+window.onclick = function (event) {
   const modal = document.getElementById("videoModal");
   if (event.target === modal) {
     modal.style.display = "none";
